@@ -15,4 +15,6 @@ public interface FundTransactionRepository
 
     Optional<FundTransaction> findByIdAndFundClientId(
             Long id, Long clientId);
+
+    List<FundTransaction> findByFundClientId(Long clientId);
 }

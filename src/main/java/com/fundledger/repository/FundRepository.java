@@ -11,4 +11,5 @@ public interface FundRepository extends JpaRepository<Fund, Long> {
     List<Fund> findByClientId(Long clientId);
 
     Optional<Fund> findByIdAndClientId(Long id, Long clientId);
+
 }
