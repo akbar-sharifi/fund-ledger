@@ -1,6 +1,10 @@
 package com.fundledger.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -69,5 +73,15 @@ public class FundTransaction {
 
     public BigDecimal getSignedAmount() {
         return type.apply(amount);
+    }
+
+    public void update(Fund fund, Investor investor,
+                       BigDecimal amount, TransactionType type,
+                       LocalDate transactionDate) {
+        this.fund = fund;
+        this.investor = investor;
+        this.amount = amount;
+        this.type = type;
+        this.transactionDate = transactionDate;
     }
 }
